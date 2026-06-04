@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechTalks 2026 - 1-Day Technical Event</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #64748b;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --accent-color: #10b981;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+
+        header p {
+            margin: 0.5rem 0 0;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .search-container {
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        #search-input {
+            width: 100%;
+            max-width: 500px;
+            padding: 1rem 1.5rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 9999px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        #search-input:focus {
+            border-color: var(--primary-color);
+        }
+
+        .schedule {
+            position: relative;
+        }
+
+        .schedule-item {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            opacity: 1;
+            transition: opacity 0.3s, transform 0.3s;
+        }
+
+        .schedule-item.hidden {
+            display: none;
+        }
+
+        .time-slot {
+            text-align: right;
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            padding-top: 1rem;
+        }
+
+        .talk-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .talk-card.break {
+            background: #f1f5f9;
+            border-left: 5px solid var(--secondary-color);
+            color: var(--secondary-color);
+        }
+
+        .talk-title {
+            margin: 0 0 0.5rem;
+            font-size: 1.4rem;
+            color: var(--text-main);
+        }
+
+        .speakers {
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .categories {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .category-tag {
+            background: #dbeafe;
+            color: var(--primary-color);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .category-tag:hover {
+            background: #bfdbfe;
+        }
+
+        .description {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .transition-marker {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin: 1rem 0;
+            font-style: italic;
+        }
+
+        @media (max-width: 640px) {
+            .schedule-item {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+            .time-slot {
+                text-align: left;
+                padding-top: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>TechTalks 2026</h1>
+        <p>A Full Day of Innovation | Thursday, June 4, 2026</p>
+    </header>
+
+    <div class="container">
+        <div class="search-container">
+            <input type="text" id="search-input" placeholder="Search by category (e.g. AI, DevOps, Cloud)...">
+        </div>
+
+        <div id="schedule" class="schedule">
+            <!-- Content will be injected by JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        const talks = [
+            {
+                title: "The Future of AI: Beyond Transformers",
+                speakers: ["Dr. Alice Smith"],
+                categories: ["AI", "Future", "Research"],
+                start: "10:00 AM",
+                end: "11:00 AM",
+                description: "Explore the next generation of artificial intelligence, moving beyond current transformer architectures into neuromorphic computing and beyond.",
+                type: "talk"
+            },
+            { type: "transition", duration: "10m", start: "11:00 AM", end: "11:10 AM" },
+            {
+                title: "Building Scalable Microservices with Node.js",
+                speakers: ["Bob Johnson", "Charlie Lee"],
+                categories: ["Backend", "Node.js", "Architecture"],
+                start: "11:10 AM",
+                end: "12:10 PM",
+                description: "Deep dive into event-driven design patterns and performance optimization for high-traffic Node.js microservices.",
+                type: "talk"
+            },
+            { type: "transition", duration: "10m", start: "12:10 PM", end: "12:20 PM" },
+            {
+                title: "Modern CSS: Beyond Frameworks",
+                speakers: ["Diana Prince"],
+                categories: ["Frontend", "CSS", "Web Design"],
+                start: "12:20 PM",
+                end: "1:20 PM",
+                description: "Learn how to leverage modern CSS features like Container Queries, Subgrid, and CSS variables to build lightweight, framework-free UIs.",
+                type: "talk"
+            },
+            {
+                title: "Lunch Break",
+                start: "1:20 PM",
+                end: "2:20 PM",
+                description: "Network with fellow attendees and enjoy our catered buffet.",
+                type: "break"
+            },
+            {
+                title: "Cybersecurity Essentials for Developers",
+                speakers: ["Edward Norton"],
+                categories: ["Security", "DevOps", "Best Practices"],
+                start: "2:20 PM",
+                end: "3:20 PM",
+                description: "A practical guide to securing your CI/CD pipelines and preventing common vulnerabilities in modern web applications.",
+                type: "talk"
+            },
+            { type: "transition", duration: "10m", start: "3:20 PM", end: "3:30 PM" },
+            {
+                title: "The Rise of Web3 and Decentralized Apps",
+                speakers: ["Fiona Gallagher", "Greg Heffley"],
+                categories: ["Web3", "Blockchain", "DApps"],
+                start: "3:30 PM",
+                end: "4:30 PM",
+                description: "An overview of the Web3 landscape, from smart contracts to decentralized storage and the future of user ownership.",
+                type: "talk"
+            },
+            { type: "transition", duration: "10m", start: "4:30 PM", end: "4:40 PM" },
+            {
+                title: "Mastering Cloud-Native Deployments",
+                speakers: ["Harry Potter"],
+                categories: ["Cloud", "Kubernetes", "DevOps"],
+                start: "4:40 PM",
+                end: "5:40 PM",
+                description: "Advanced techniques for managing Kubernetes clusters at scale, focusing on GitOps and automated rollbacks.",
+                type: "talk"
+            }
+        ];
+
+        const scheduleContainer = document.getElementById('schedule');
+        const searchInput = document.getElementById('search-input');
+
+        function renderSchedule(filter = '') {
+            scheduleContainer.innerHTML = '';
+            const normalizedFilter = filter.toLowerCase().trim();
+
+            talks.forEach(item => {
+                if (item.type === 'transition') {
+                    // Always show transitions unless the surrounding talks are filtered out
+                    // For simplicity in this demo, we'll just show them if they are relevant
+                    const div = document.createElement('div');
+                    div.className = 'transition-marker';
+                    div.innerText = `— ${item.duration} Transition —`;
+                    scheduleContainer.appendChild(div);
+                    return;
+                }
+
+                const matches = normalizedFilter === '' || 
+                               (item.categories && item.categories.some(cat => cat.toLowerCase().includes(normalizedFilter)));
+
+                const itemDiv = document.createElement('div');
+                itemDiv.className = `schedule-item ${matches ? '' : 'hidden'}`;
+                
+                let content = `
+                    <div class="time-slot">${item.start} - ${item.end}</div>
+                    <div class="talk-card ${item.type === 'break' ? 'break' : ''}">
+                        <h2 class="talk-title">${item.title}</h2>
+                        ${item.speakers ? `<div class="speakers">👤 ${item.speakers.join(' & ')}</div>` : ''}
+                        ${item.categories ? `
+                            <div class="categories">
+                                ${item.categories.map(cat => `<span class="category-tag" onclick="setFilter('${cat}')">${cat}</span>`).join('')}
+                            </div>
+                        ` : ''}
+                        <div class="description">${item.description}</div>
+                    </div>
+                `;
+                
+                itemDiv.innerHTML = content;
+                scheduleContainer.appendChild(itemDiv);
+            });
+
+            // Clean up transitions if they are adjacent to hidden items or each other
+            const markers = document.querySelectorAll('.transition-marker');
+            markers.forEach(m => {
+                const prev = m.previousElementSibling;
+                const next = m.nextElementSibling;
+                if (!prev || !next || prev.classList.contains('hidden') || next.classList.contains('hidden')) {
+                    m.style.display = 'none';
+                } else {
+                    m.style.display = 'block';
+                }
+            });
+        }
+
+        window.setFilter = function(category) {
+            searchInput.value = category;
+            renderSchedule(category);
+        };
+
+        searchInput.addEventListener('input', (e) => {
+            renderSchedule(e.target.value);
+        });
+
+        // Initial render
+        renderSchedule();
+    </script>
+</body>
+</html>
